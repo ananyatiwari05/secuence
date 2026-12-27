@@ -1,6 +1,10 @@
 # `datasets/` — Network Telemetry & Threat Intelligence Corpora
 
-- **Status:** Not started (Planned for **Phases 1, 4, 6**)
+- **Status:** Phase 1 complete — **all 8 CIC-IDS2017 CSVs downloaded, verified & preprocessed** (`2,830,743` raw → `2,522,362` clean rows)
+- **Local target path (gitignored):** `datasets/raw/cicids2017/MachineLearningCVE/`
+- **Processed outputs (gitignored):** `datasets/processed/cicids2017/cicids2017_featured.csv`, `datasets/processed/cicids2017/eda_summary.json`, `datasets/splits/cicids2017_split_manifest.json`
+- **Verify command:** `python3 -m ml_engine.preprocessing.run_pipeline --mode verify`
+- **EDA & checksums:** See [`../docs/01_DATA_AND_PREPROCESSING/EDA_REPORT.md`](../docs/01_DATA_AND_PREPROCESSING/EDA_REPORT.md) and [`../docs/01_DATA_AND_PREPROCESSING/DATASET_CARD.md`](../docs/01_DATA_AND_PREPROCESSING/DATASET_CARD.md)
 
 ## Candidate Network Datasets (Start with One)
 

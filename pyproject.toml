@@ -1,0 +1,23 @@
+[project]
+name = "secuence"
+version = "0.1.0"
+description = "AI-Powered Cybersecurity Intelligence & Investigation Platform (Defensive)"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.optional-dependencies]
+data = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "PyYAML>=6.0",
+    "pyarrow>=17.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
