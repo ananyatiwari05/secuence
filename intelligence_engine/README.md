@@ -1,6 +1,6 @@
 # `intelligence_engine/` — GenAI Security Investigation Assistant
 
-- **Status:** Not started (Planned for **Phase 9**)
+- **Status:** Phase 9 complete (**Milestone C reached** — typed context, prompt-injection guard, citation validator, swappable `BaseLLMAdapter` + transparent `deterministic_evidence_synthesizer`, 3 real end-to-end reports verified).
 - **Primary Stack:** Structured LLM outputs, typed context schemas, citation validators
 - **Blueprint Mapping:** Component F (GenAI Security Investigation Assistant)
 
