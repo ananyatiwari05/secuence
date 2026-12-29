@@ -1,6 +1,6 @@
 # `nlp_engine/` — NLP Threat Intelligence Processing
 
-- **Status:** Not started (Planned for **Phase 4**)
+- **Status:** Phase 4 complete (`794` real docs from CISA KEV, MITRE ATT&CK STIX & NVD API v2.0 processed, classified, entity-extracted, normalised & similarity-indexed in `1.6s`).
 - **Primary Stack:** spaCy, Scikit-learn (TF-IDF baselines), Hugging Face Transformers, Sentence Transformers, PyTorch
 - **Blueprint Mapping:** Component D (NLP Threat Intelligence Processing)
 

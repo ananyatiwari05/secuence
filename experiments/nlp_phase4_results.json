@@ -1,0 +1,359 @@
+{
+  "experiment": "phase4_nlp_threat_intelligence",
+  "seed": 42,
+  "total_documents": 794,
+  "source_counts": {
+    "cisa_kev": 300,
+    "mitre_attack_stix": 394,
+    "nvd_api_v2": 100
+  },
+  "doc_type_counts": {
+    "kev_advisory": 300,
+    "attack_mitigation": 44,
+    "attack_technique": 350,
+    "cve_record": 100
+  },
+  "provenance": {
+    "CISA KEV Catalog": {
+      "publisher": "CISA (Cybersecurity and Infrastructure Security Agency)",
+      "licence": "US Government Public Domain (17 U.S.C. \u00a7 105); attribute CISA",
+      "source_version": "2026.12.23",
+      "source_file": "cisa_kev.json",
+      "source_sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
+      "retrieved_at": "2026-12-28T17:30:27Z"
+    },
+    "MITRE ATT&CK Enterprise STIX": {
+      "publisher": "MITRE ATT&CK",
+      "licence": "Apache 2.0 (MITRE ATT&CK); preserve attribution",
+      "source_version": "1.0",
+      "source_file": "mitre_enterprise_attack.json",
+      "source_sha256": "82ad877c34aa191782b1792af212b0efdd01c6bbe3d11fb570ad6765138bec49",
+      "retrieved_at": "2026-12-28T17:30:27Z"
+    },
+    "NVD CVE API v2.0": {
+      "publisher": "NIST National Vulnerability Database (NVD)",
+      "licence": "US Government Public Domain (NVD); attribute NIST",
+      "source_version": "2.0",
+      "source_file": "nvd_sample.json",
+      "source_sha256": "11d303169ce33303c8fd8d96663bda87a635ca1452c96a4bcb02689831561b27",
+      "retrieved_at": "2026-12-28T17:30:27Z"
+    }
+  },
+  "entity_extraction_totals": {
+    "cve_ids": 456,
+    "cwe_ids": 17,
+    "attack_technique_ids": 350,
+    "mitigation_ids": 44,
+    "vulnerability_types": 410,
+    "platforms": 919,
+    "products_canonical": 81
+  },
+  "uncertain_entity_mentions_flagged": 12,
+  "top_vulnerability_types": {
+    "denial_of_service": 122,
+    "remote_code_execution": 46,
+    "authentication_bypass": 42,
+    "privilege_escalation": 40,
+    "information_disclosure": 29,
+    "command_injection": 28,
+    "buffer_overflow": 28,
+    "path_traversal": 22,
+    "sql_injection": 14,
+    "ssrf": 11
+  },
+  "top_platforms": {
+    "Windows": 285,
+    "Linux": 221,
+    "macOS": 192,
+    "Network": 107,
+    "Cloud": 78,
+    "Containers": 36
+  },
+  "top_products_canonical": {
+    "Google Chrome": 11,
+    "Docker": 10,
+    "Microsoft SharePoint": 9,
+    "Kubernetes": 8,
+    "WordPress": 5,
+    "Ivanti": 5,
+    "Citrix NetScaler": 5,
+    "Palo Alto PAN-OS": 4,
+    "Atlassian Confluence": 4,
+    "F5 BIG-IP": 3
+  },
+  "classification_eval": {
+    "train_count": 595,
+    "test_count": 199,
+    "classes": [
+      "attack_mitigation",
+      "attack_technique",
+      "cve_record",
+      "kev_advisory"
+    ],
+    "models": {
+      "multinomial_nb": {
+        "macro_f1": 0.8148,
+        "weighted_f1": 0.9402,
+        "per_class": {
+          "attack_mitigation": {
+            "precision": 1.0,
+            "recall": 0.1818,
+            "f1": 0.3077,
+            "support": 11
+          },
+          "attack_technique": {
+            "precision": 0.9072,
+            "recall": 1.0,
+            "f1": 0.9514,
+            "support": 88
+          },
+          "cve_record": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 25
+          },
+          "kev_advisory": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 75
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            88,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            75
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "macro_f1": 0.9867,
+        "weighted_f1": 0.9949,
+        "per_class": {
+          "attack_mitigation": {
+            "precision": 1.0,
+            "recall": 0.9091,
+            "f1": 0.9524,
+            "support": 11
+          },
+          "attack_technique": {
+            "precision": 0.9888,
+            "recall": 1.0,
+            "f1": 0.9944,
+            "support": 88
+          },
+          "cve_record": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 25
+          },
+          "kev_advisory": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 75
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            88,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            75
+          ]
+        ]
+      }
+    }
+  },
+  "entity_extraction_eval": {
+    "cve_primary_id_eval": {
+      "documents_evaluated": 400,
+      "tp": 400,
+      "fp_extra_prose_cves": 56,
+      "fn": 0,
+      "precision_vs_primary": 0.8772,
+      "recall_vs_primary": 1.0,
+      "f1_vs_primary": 0.9346,
+      "extra_cve_examples": [
+        {
+          "document_id": "cisa_kev:CVE-2025-4123",
+          "gold_cves": [
+            "CVE-2025-4123"
+          ],
+          "pred_cves": [
+            "CVE-2025-3580",
+            "CVE-2025-4123"
+          ],
+          "note": "Extra CVEs cited in description/notes (not necessarily wrong in prose, flagged as extra vs primary ID)."
+        },
+        {
+          "document_id": "cisa_kev:CVE-2026-120705",
+          "gold_cves": [
+            "CVE-2026-120705"
+          ],
+          "pred_cves": [
+            "CVE-2026-120705",
+            "CVE-2026-129242",
+            "CVE-2026-129243",
+            "CVE-2026-129244",
+            "CVE-2026-129245"
+          ],
+          "note": "Extra CVEs cited in description/notes (not necessarily wrong in prose, flagged as extra vs primary ID)."
+        },
+        {
+          "document_id": "cisa_kev:CVE-2026-129243",
+          "gold_cves": [
+            "CVE-2026-129243"
+          ],
+          "pred_cves": [
+            "CVE-2026-120705",
+            "CVE-2026-129242",
+            "CVE-2026-129243",
+            "CVE-2026-129244",
+            "CVE-2026-129245"
+          ],
+          "note": "Extra CVEs cited in description/notes (not necessarily wrong in prose, flagged as extra vs primary ID)."
+        },
+        {
+          "document_id": "cisa_kev:CVE-2026-129448",
+          "gold_cves": [
+            "CVE-2026-129448"
+          ],
+          "pred_cves": [
+            "CVE-2026-129448",
+            "CVE-2026-82384"
+          ],
+          "note": "Extra CVEs cited in description/notes (not necessarily wrong in prose, flagged as extra vs primary ID)."
+        },
+        {
+          "document_id": "cisa_kev:CVE-2026-111560",
+          "gold_cves": [
+            "CVE-2026-111560"
+          ],
+          "pred_cves": [
+            "CVE-2026-111560",
+            "CVE-2026-116606"
+          ],
+          "note": "Extra CVEs cited in description/notes (not necessarily wrong in prose, flagged as extra vs primary ID)."
+        }
+      ]
+    },
+    "attack_primary_id_recall": {
+      "documents_evaluated": 350,
+      "primary_recalled": 350,
+      "missed": 0,
+      "recall": 1.0
+    }
+  },
+  "similarity_samples": {
+    "distributed flood causing service unavailability and resource exhaustion": [
+      {
+        "document_id": "mitre_attack:T1499.003",
+        "title": "T1499.003: Application Exhaustion Flood",
+        "cosine_similarity": 0.206
+      },
+      {
+        "document_id": "nvd:CVE-2000-0138",
+        "title": "CVE-2000-0138 (MEDIUM)",
+        "cosine_similarity": 0.1938
+      },
+      {
+        "document_id": "nvd:CVE-2002-0234",
+        "title": "CVE-2002-0234 (LOW)",
+        "cosine_similarity": 0.1393
+      }
+    ],
+    "repeated password guessing login attempts against SSH or FTP": [
+      {
+        "document_id": "mitre_attack:T1110.001",
+        "title": "T1110.001: Password Guessing",
+        "cosine_similarity": 0.1918
+      },
+      {
+        "document_id": "mitre_mitigation:M1018",
+        "title": "M1018: User Account Management",
+        "cosine_similarity": 0.1527
+      },
+      {
+        "document_id": "mitre_mitigation:M1036",
+        "title": "M1036: Account Use Policies",
+        "cosine_similarity": 0.1485
+      }
+    ],
+    "scanning network ports to discover running services": [
+      {
+        "document_id": "nvd:CVE-2002-2052",
+        "title": "CVE-2002-2052 (MEDIUM)",
+        "cosine_similarity": 0.1487
+      },
+      {
+        "document_id": "mitre_attack:T1040",
+        "title": "T1040: Network Sniffing",
+        "cosine_similarity": 0.0989
+      },
+      {
+        "document_id": "mitre_attack:T1580",
+        "title": "T1580: Cloud Infrastructure Discovery",
+        "cosine_similarity": 0.0953
+      }
+    ],
+    "remote code execution flaw exploited by ransomware": [
+      {
+        "document_id": "cisa_kev:CVE-2026-39987",
+        "title": "CVE-2026-39987: Marimo Remote Code Execution Vulnerability",
+        "cosine_similarity": 0.1604
+      },
+      {
+        "document_id": "cisa_kev:CVE-2009-0238",
+        "title": "CVE-2009-0238: Microsoft Office Remote Code Execution",
+        "cosine_similarity": 0.1425
+      },
+      {
+        "document_id": "cisa_kev:CVE-2019-1068",
+        "title": "CVE-2019-1068: Microsoft SQL Server Remote Code Execution Vulnerability",
+        "cosine_similarity": 0.1275
+      }
+    ]
+  },
+  "runtime_seconds": 1.6
+}

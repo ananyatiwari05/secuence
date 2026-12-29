@@ -1,6 +1,6 @@
 # `ml_engine/` — Telemetry Analysis, Anomaly Detection & Threat Classification
 
-- **Status:** Not started (Planned for **Phases 1–3**)
+- **Status:** Phases 1–3 complete (CIC-IDS2017 pipeline, 4 benchmarked anomaly detectors, 7 supervised classifier runs + `xgboost_balanced` + `TreeExplainer` SHAP & decoupled inference). **Milestone A reached.**
 - **Primary Stack:** Python, Pandas, NumPy, Scikit-learn, XGBoost, SHAP, PyTorch (optional autoencoder/DL)
 - **Blueprint Mapping:** Component A (Network Behaviour Analysis), Component B (ML Anomaly Detection), Component C (Supervised Threat Classification)
 

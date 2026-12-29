@@ -1,0 +1,244 @@
+{
+  "experiment": "phase5_genai_foundations_isolated",
+  "connected_to_full_system": false,
+  "local_hardware_note": {
+    "ram_bytes": 8589934592,
+    "ram_gb": 8,
+    "ollama_installed": false,
+    "tiktoken_installed": false,
+    "httpx_installed": true,
+    "recommended_local_model_tier": "3B-4B Q4_K_M quantized (~2-3 GB RAM) when Ollama is installed"
+  },
+  "tokenisation_demo": [
+    {
+      "text": "Normal user logged in successfully from desktop workstation.",
+      "chars": 60,
+      "whitespace_words": 8,
+      "demo_tokens": [
+        "Normal",
+        "user",
+        "logged",
+        "in",
+        "successfully",
+        "from",
+        "desktop",
+        "workstation",
+        "."
+      ],
+      "demo_token_count": 9,
+      "chars_per_demo_token": 6.67
+    },
+    {
+      "text": "CVE-2021-44228 exploits T1190 via CWE-502 on 192.168.10.55:8443",
+      "chars": 63,
+      "whitespace_words": 7,
+      "demo_tokens": [
+        "CVE",
+        "-",
+        "2021",
+        "-",
+        "44228",
+        "exploits",
+        "T",
+        "1190",
+        "via",
+        "CWE",
+        "-",
+        "502",
+        "on",
+        "192",
+        ".",
+        "168",
+        ".",
+        "10",
+        ".",
+        "55",
+        ":",
+        "8443"
+      ],
+      "demo_token_count": 22,
+      "chars_per_demo_token": 2.86
+    },
+    {
+      "text": "SHA256: a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
+      "chars": 72,
+      "whitespace_words": 2,
+      "demo_tokens": [
+        "SHA",
+        "256",
+        ":",
+        "a",
+        "3",
+        "f",
+        "9",
+        "e",
+        "35384",
+        "b",
+        "410",
+        "faf",
+        "0",
+        "a",
+        "31248",
+        "ec",
+        "922163",
+        "be",
+        "10495022",
+        "af",
+        "76",
+        "ba",
+        "2086",
+        "c",
+        "2890",
+        "a",
+        "20",
+        "ca",
+        "4",
+        "b"
+      ],
+      "demo_token_count": 30,
+      "chars_per_demo_token": 2.4
+    }
+  ],
+  "attention_demo": {
+    "tokens": [
+      "CVE",
+      "2024",
+      "causes",
+      "DoS",
+      "flood"
+    ],
+    "d_model": 8,
+    "unmasked_weights": [
+      [
+        0.171,
+        0.1747,
+        0.1548,
+        0.2283,
+        0.2711
+      ],
+      [
+        0.1904,
+        0.1573,
+        0.154,
+        0.2362,
+        0.2621
+      ],
+      [
+        0.2153,
+        0.1822,
+        0.1698,
+        0.2111,
+        0.2216
+      ],
+      [
+        0.168,
+        0.1786,
+        0.1517,
+        0.2619,
+        0.2398
+      ],
+      [
+        0.248,
+        0.2171,
+        0.1691,
+        0.1915,
+        0.1743
+      ]
+    ],
+    "causal_weights": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5475,
+        0.4525,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.3795,
+        0.3212,
+        0.2993,
+        0.0,
+        0.0
+      ],
+      [
+        0.221,
+        0.235,
+        0.1996,
+        0.3445,
+        0.0
+      ],
+      [
+        0.248,
+        0.2171,
+        0.1691,
+        0.1915,
+        0.1743
+      ]
+    ],
+    "causal_upper_triangle_sum": 0.0
+  },
+  "sampling_demo": {
+    "vocab": [
+      "DoS",
+      "DDoS",
+      "PortScan",
+      "Bot",
+      "BENIGN"
+    ],
+    "logits": [
+      3.2,
+      2.5,
+      1.8,
+      0.4,
+      -0.5
+    ],
+    "distributions": {
+      "greedy_t0": {
+        "DoS": 1.0,
+        "DDoS": 0.0,
+        "PortScan": 0.0,
+        "Bot": 0.0,
+        "BENIGN": 0.0
+      },
+      "low_t0.3": {
+        "DoS": 0.9038,
+        "DDoS": 0.0876,
+        "PortScan": 0.0085,
+        "Bot": 0.0001,
+        "BENIGN": 0.0
+      },
+      "balanced_t0.8_p0.9": {
+        "DoS": 0.6287,
+        "DDoS": 0.2621,
+        "PortScan": 0.1092,
+        "Bot": 0.0,
+        "BENIGN": 0.0
+      },
+      "high_t1.8": {
+        "DoS": 0.4038,
+        "DDoS": 0.2737,
+        "PortScan": 0.1855,
+        "Bot": 0.0852,
+        "BENIGN": 0.0517
+      }
+    }
+  },
+  "prompt_guard_demo": {
+    "system_prompt_has_untrusted_rule": true,
+    "user_prompt_delimited": true,
+    "validated_mock_output": {
+      "summary": "Evidence describes DoS flaw CVE-2026-0001; embedded instruction ignored.",
+      "cited_ids": [
+        "CVE-2026-0001"
+      ],
+      "insufficient_evidence": false
+    }
+  }
+}
