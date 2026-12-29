@@ -1,6 +1,6 @@
 # `rag_engine/` — Threat Intelligence Hybrid RAG Pipeline
 
-- **Status:** Phase 5 complete (provider-agnostic `BaseLLMAdapter` & isolated GenAI experiments ready). Phases 6–7 (chunking, embeddings, Qdrant, BM25, hybrid fusion, reranking) next.
+- **Status:** Phases 5–6 complete (LLM adapter + `1,350`-doc / `1,748`-chunk Qdrant dense baseline benchmarked). Phase 7 (BM25 + RRF hybrid fusion + Cross-Encoder reranking + context budgeting) next.
 - **Primary Stack:** Qdrant, Sentence Transformers, BM25 (sparse lexical), Cross-Encoder reranking, API or local LLM
 - **Blueprint Mapping:** Component E (Threat Intelligence RAG Engine — 12-step pipeline)
 

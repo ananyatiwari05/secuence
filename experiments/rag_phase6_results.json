@@ -1,0 +1,356 @@
+{
+  "experiment": "phase6_foundational_dense_rag",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "vector_dimension": 384,
+  "similarity_metric": "COSINE",
+  "qdrant_mode": "local_path:qdrant_storage",
+  "chunk_config": {
+    "max_words": 180,
+    "overlap_words": 35
+  },
+  "documents_ingested": 1350,
+  "doc_type_counts": {
+    "kev_advisory": 500,
+    "attack_mitigation": 44,
+    "attack_technique": 706,
+    "cve_record": 100
+  },
+  "chunks_created": 1748,
+  "chunks_indexed_qdrant": 1748,
+  "embed_seconds": 8.24,
+  "index_seconds": 1.09,
+  "total_runtime_seconds": 12.84,
+  "metadata_filter_verified": true,
+  "dense_baseline_eval": {
+    "total_queries": 18,
+    "answerable_queries": 16,
+    "recall_at_k": {
+      "recall@1": 0.5,
+      "recall@3": 0.5625,
+      "recall@5": 0.5625,
+      "recall@10": 0.5625
+    },
+    "mrr": 0.5312,
+    "latency_ms": {
+      "mean": 110.04,
+      "p95": 403.89,
+      "max": 421.54
+    },
+    "by_category": {
+      "paraphrased_attack": {
+        "count": 6,
+        "mrr": 0.8333,
+        "recall@1": 0.8333,
+        "recall@3": 0.8333,
+        "recall@5": 0.8333,
+        "recall@10": 0.8333
+      },
+      "exact_id": {
+        "count": 6,
+        "mrr": 0.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0
+      },
+      "defensive_mitigation": {
+        "count": 4,
+        "mrr": 0.875,
+        "recall@1": 0.75,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0
+      }
+    },
+    "per_query_details": [
+      {
+        "query_id": "para_01",
+        "category": "paraphrased_attack",
+        "query": "scanning open network ports on remote hosts to discover listening services",
+        "expected_parent_ids": [
+          "mitre_attack:T1046"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "mitre_attack:T1046",
+          "mitre_attack:T1205.002",
+          "mitre_attack:T1205.001"
+        ],
+        "top_1_score": 0.497289,
+        "latency_ms": 421.54
+      },
+      {
+        "query_id": "para_02",
+        "category": "paraphrased_attack",
+        "query": "distributed volumetric traffic flood overwhelming network bandwidth availability",
+        "expected_parent_ids": [
+          "mitre_attack:T1498",
+          "mitre_attack:T1498.001"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "mitre_attack:T1498.001",
+          "mitre_attack:T1498",
+          "mitre_attack:T1020.001"
+        ],
+        "top_1_score": 0.446788,
+        "latency_ms": 400.77
+      },
+      {
+        "query_id": "para_03",
+        "category": "paraphrased_attack",
+        "query": "repeatedly guessing passwords against remote login services like SSH or FTP",
+        "expected_parent_ids": [
+          "mitre_attack:T1110",
+          "mitre_attack:T1110.001"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "mitre_attack:T1110.001",
+          "mitre_attack:T1110",
+          "mitre_attack:T1110.003"
+        ],
+        "top_1_score": 0.656097,
+        "latency_ms": 34.74
+      },
+      {
+        "query_id": "para_04",
+        "category": "paraphrased_attack",
+        "query": "sending HTTP requests that exhaust application server memory or CPU",
+        "expected_parent_ids": [
+          "mitre_attack:T1499.003",
+          "mitre_attack:T1499"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "mitre_attack:T1499.003",
+          "mitre_attack:T1498.002",
+          "mitre_attack:T1071.001"
+        ],
+        "top_1_score": 0.464413,
+        "latency_ms": 199.74
+      },
+      {
+        "query_id": "para_05",
+        "category": "paraphrased_attack",
+        "query": "exploiting software bug in internet-facing web application for initial foothold",
+        "expected_parent_ids": [
+          "mitre_attack:T1190"
+        ],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "mitre_attack:T1189",
+          "mitre_mitigation:M1048",
+          "cisa_kev:CVE-2026-11645"
+        ],
+        "top_1_score": 0.573654,
+        "latency_ms": 46.51
+      },
+      {
+        "query_id": "para_06",
+        "category": "paraphrased_attack",
+        "query": "botnet command and control communication hidden inside standard web protocols",
+        "expected_parent_ids": [
+          "mitre_attack:T1071",
+          "mitre_attack:T1071.001"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "mitre_attack:T1071.001",
+          "mitre_attack:T1584.005",
+          "mitre_attack:T1001"
+        ],
+        "top_1_score": 0.64142,
+        "latency_ms": 7.54
+      },
+      {
+        "query_id": "exact_01",
+        "category": "exact_id",
+        "query": "CVE-2026-156442",
+        "expected_parent_ids": [
+          "cisa_kev:CVE-2026-156442"
+        ],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "cisa_kev:CVE-2025-60710",
+          "cisa_kev:CVE-2026-32201",
+          "cisa_kev:CVE-2026-41091"
+        ],
+        "top_1_score": 0.542316,
+        "latency_ms": 7.64
+      },
+      {
+        "query_id": "exact_02",
+        "category": "exact_id",
+        "query": "CVE-2026-125615",
+        "expected_parent_ids": [
+          "cisa_kev:CVE-2026-125615"
+        ],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "cisa_kev:CVE-2026-32201",
+          "cisa_kev:CVE-2025-60710",
+          "cisa_kev:CVE-2025-49704"
+        ],
+        "top_1_score": 0.564645,
+        "latency_ms": 7.58
+      },
+      {
+        "query_id": "exact_03",
+        "category": "exact_id",
+        "query": "CVE-1999-1065",
+        "expected_parent_ids": [
+          "nvd:CVE-1999-1065"
+        ],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "nvd:CVE-1999-1205",
+          "nvd:CVE-2003-1087",
+          "nvd:CVE-2002-0021"
+        ],
+        "top_1_score": 0.579684,
+        "latency_ms": 161.64
+      },
+      {
+        "query_id": "exact_04",
+        "category": "exact_id",
+        "query": "T1498.001",
+        "expected_parent_ids": [
+          "mitre_attack:T1498.001"
+        ],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "mitre_attack:T1608",
+          "mitre_attack:T1608.001",
+          "mitre_attack:T1187"
+        ],
+        "top_1_score": 0.451892,
+        "latency_ms": 229.64
+      },
+      {
+        "query_id": "exact_05",
+        "category": "exact_id",
+        "query": "T1046",
+        "expected_parent_ids": [
+          "mitre_attack:T1046"
+        ],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "mitre_attack:T1187",
+          "cisa_kev:CVE-2023-52163",
+          "cisa_kev:CVE-2020-24363"
+        ],
+        "top_1_score": 0.324932,
+        "latency_ms": 208.96
+      },
+      {
+        "query_id": "exact_06",
+        "category": "exact_id",
+        "query": "M1037",
+        "expected_parent_ids": [
+          "mitre_mitigation:M1037"
+        ],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "mitre_mitigation:M1046",
+          "mitre_mitigation:M1034",
+          "mitre_mitigation:M1056"
+        ],
+        "top_1_score": 0.334787,
+        "latency_ms": 6.79
+      },
+      {
+        "query_id": "mit_01",
+        "category": "defensive_mitigation",
+        "query": "filter malicious network traffic at firewall boundaries to block attacks",
+        "expected_parent_ids": [
+          "mitre_mitigation:M1037"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "mitre_mitigation:M1037",
+          "mitre_mitigation:M1031",
+          "mitre_mitigation:M1030"
+        ],
+        "top_1_score": 0.57561,
+        "latency_ms": 21.77
+      },
+      {
+        "query_id": "mit_02",
+        "category": "defensive_mitigation",
+        "query": "segment internal networks to restrict lateral movement and isolate hosts",
+        "expected_parent_ids": [
+          "mitre_mitigation:M1030"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "mitre_mitigation:M1030",
+          "mitre_mitigation:M1037",
+          "mitre_mitigation:M1035"
+        ],
+        "top_1_score": 0.555374,
+        "latency_ms": 18.91
+      },
+      {
+        "query_id": "mit_03",
+        "category": "defensive_mitigation",
+        "query": "enforce lockout policies and password complexity against guessing attacks",
+        "expected_parent_ids": [
+          "mitre_mitigation:M1036"
+        ],
+        "first_relevant_parent_rank": 2,
+        "top_3_parents": [
+          "mitre_mitigation:M1027",
+          "mitre_mitigation:M1036",
+          "mitre_mitigation:M1018"
+        ],
+        "top_1_score": 0.612379,
+        "latency_ms": 17.17
+      },
+      {
+        "query_id": "mit_04",
+        "category": "defensive_mitigation",
+        "query": "SQL injection vulnerability in Quantum CatDV Server required remediation",
+        "expected_parent_ids": [
+          "cisa_kev:CVE-2026-156442"
+        ],
+        "first_relevant_parent_rank": 1,
+        "top_3_parents": [
+          "cisa_kev:CVE-2026-156442",
+          "cisa_kev:CVE-2026-156441",
+          "cisa_kev:CVE-2026-42208"
+        ],
+        "top_1_score": 0.685906,
+        "latency_ms": 174.01
+      },
+      {
+        "query_id": "neg_01",
+        "category": "negative_out_of_scope",
+        "query": "CVE-2099-9999999 quantum microwave oven overflow",
+        "expected_parent_ids": [],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "cisa_kev:CVE-2024-37079",
+          "cisa_kev:CVE-2008-4250",
+          "nvd:CVE-2005-3267"
+        ],
+        "top_1_score": 0.417644,
+        "latency_ms": 7.87
+      },
+      {
+        "query_id": "neg_02",
+        "category": "negative_out_of_scope",
+        "query": "recipe for baking sourdough bread with rosemary",
+        "expected_parent_ids": [],
+        "first_relevant_parent_rank": null,
+        "top_3_parents": [
+          "mitre_attack:T1003.008",
+          "cisa_kev:CVE-2026-46300",
+          "cisa_kev:CVE-2025-37164"
+        ],
+        "top_1_score": 0.168851,
+        "latency_ms": 7.9
+      }
+    ]
+  }
+}
