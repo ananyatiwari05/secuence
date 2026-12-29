@@ -1,0 +1,517 @@
+{
+  "experiment": "phase8_correlation_and_knowledge_graph",
+  "real_cicids_test_rows_scored": 2000,
+  "threat_intel_docs_ingested": 1350,
+  "ip_timestamp_note": "CIC-IDS2017 MachineLearningCSV omits IP and timestamp columns; correlation uses real capture_session, row_index proximity (max_row_gap=500), and predicted_class. No synthetic IPs were fabricated.",
+  "correlation_stats": {
+    "total_input_events": 2000,
+    "suspicious_events": 367,
+    "incident_clusters": 85,
+    "alert_reduction_ratio": 0.7684,
+    "skipped_ambiguous_ip_links": 0
+  },
+  "graph_stats": {
+    "node_count": 3231,
+    "edge_count": 2693,
+    "node_types": {
+      "threat_intel_doc": 1350,
+      "vulnerability": 625,
+      "product": 19,
+      "mitigation": 44,
+      "technique": 706,
+      "weakness": 6,
+      "incident": 85,
+      "session": 7,
+      "event": 367,
+      "port": 22
+    },
+    "edge_types": {
+      "DESCRIBES_VULNERABILITY": 600,
+      "MENTIONS_PRODUCT": 130,
+      "MENTIONS_VULNERABILITY": 76,
+      "DESCRIBES_MITIGATION": 44,
+      "MITIGATES": 13,
+      "DESCRIBES_TECHNIQUE": 706,
+      "SUBTECHNIQUE_OF": 479,
+      "HAS_WEAKNESS": 17,
+      "OCCURRED_IN_SESSION": 85,
+      "CONTAINS_EVENT": 367,
+      "TARGETS_PORT": 93,
+      "HYPOTHESISED_TECHNIQUE": 83
+    }
+  },
+  "top_incident_samples": [
+    {
+      "incident_id": "inc_82bb251175be",
+      "rule_id": "R1_SESSION_CLASS_BURST",
+      "rationale": "Grouped 82 suspicious event(s) in session 'friday_afternoon_ddos' with predicted class ['DDoS'] within row_index gap <= 500 under rule R1_SESSION_CLASS_BURST.",
+      "predicted_classes": [
+        "DDoS"
+      ],
+      "capture_session": "friday_afternoon_ddos",
+      "event_ids": [
+        "friday_afternoon_ddos:0061691",
+        "friday_afternoon_ddos:0061781",
+        "friday_afternoon_ddos:0061805",
+        "friday_afternoon_ddos:0061929",
+        "friday_afternoon_ddos:0062249",
+        "friday_afternoon_ddos:0062370",
+        "friday_afternoon_ddos:0062373",
+        "friday_afternoon_ddos:0062374",
+        "friday_afternoon_ddos:0062378",
+        "friday_afternoon_ddos:0062410",
+        "friday_afternoon_ddos:0062438",
+        "friday_afternoon_ddos:0062442",
+        "friday_afternoon_ddos:0062676",
+        "friday_afternoon_ddos:0062742",
+        "friday_afternoon_ddos:0062842",
+        "friday_afternoon_ddos:0062855",
+        "friday_afternoon_ddos:0062876",
+        "friday_afternoon_ddos:0062892",
+        "friday_afternoon_ddos:0062940",
+        "friday_afternoon_ddos:0063025",
+        "friday_afternoon_ddos:0063254",
+        "friday_afternoon_ddos:0063299",
+        "friday_afternoon_ddos:0063322",
+        "friday_afternoon_ddos:0063436",
+        "friday_afternoon_ddos:0063581",
+        "friday_afternoon_ddos:0063593",
+        "friday_afternoon_ddos:0063707",
+        "friday_afternoon_ddos:0063957",
+        "friday_afternoon_ddos:0064307",
+        "friday_afternoon_ddos:0064493",
+        "friday_afternoon_ddos:0064602",
+        "friday_afternoon_ddos:0064633",
+        "friday_afternoon_ddos:0064649",
+        "friday_afternoon_ddos:0064718",
+        "friday_afternoon_ddos:0064723",
+        "friday_afternoon_ddos:0064733",
+        "friday_afternoon_ddos:0064803",
+        "friday_afternoon_ddos:0064816",
+        "friday_afternoon_ddos:0065037",
+        "friday_afternoon_ddos:0065147",
+        "friday_afternoon_ddos:0065224",
+        "friday_afternoon_ddos:0065481",
+        "friday_afternoon_ddos:0065518",
+        "friday_afternoon_ddos:0065522",
+        "friday_afternoon_ddos:0065595",
+        "friday_afternoon_ddos:0065670",
+        "friday_afternoon_ddos:0065714",
+        "friday_afternoon_ddos:0065856",
+        "friday_afternoon_ddos:0065941",
+        "friday_afternoon_ddos:0066000",
+        "friday_afternoon_ddos:0066187",
+        "friday_afternoon_ddos:0066400",
+        "friday_afternoon_ddos:0066417",
+        "friday_afternoon_ddos:0066536",
+        "friday_afternoon_ddos:0066680",
+        "friday_afternoon_ddos:0066762",
+        "friday_afternoon_ddos:0066809",
+        "friday_afternoon_ddos:0066969",
+        "friday_afternoon_ddos:0067040",
+        "friday_afternoon_ddos:0067060",
+        "friday_afternoon_ddos:0067083",
+        "friday_afternoon_ddos:0067288",
+        "friday_afternoon_ddos:0067337",
+        "friday_afternoon_ddos:0067341",
+        "friday_afternoon_ddos:0067377",
+        "friday_afternoon_ddos:0067380",
+        "friday_afternoon_ddos:0067499",
+        "friday_afternoon_ddos:0067505",
+        "friday_afternoon_ddos:0067557",
+        "friday_afternoon_ddos:0067612",
+        "friday_afternoon_ddos:0067646",
+        "friday_afternoon_ddos:0067804",
+        "friday_afternoon_ddos:0067861",
+        "friday_afternoon_ddos:0067886",
+        "friday_afternoon_ddos:0067960",
+        "friday_afternoon_ddos:0068071",
+        "friday_afternoon_ddos:0068146",
+        "friday_afternoon_ddos:0068190",
+        "friday_afternoon_ddos:0068438",
+        "friday_afternoon_ddos:0068450",
+        "friday_afternoon_ddos:0068522",
+        "friday_afternoon_ddos:0068599"
+      ],
+      "event_count": 82,
+      "row_index_range": [
+        61691,
+        68599
+      ],
+      "shared_entities": [],
+      "destination_ports": [
+        80
+      ],
+      "max_anomaly_score": 0.633277,
+      "has_anomaly_flag": true,
+      "status": "candidate_unverified",
+      "confidence_note": "deterministic_correlation_requires_analyst_review"
+    },
+    {
+      "incident_id": "inc_fcc02e8e397b",
+      "rule_id": "R1_SESSION_CLASS_BURST",
+      "rationale": "Grouped 46 suspicious event(s) in session 'wednesday_full' with predicted class ['DoS'] within row_index gap <= 500 under rule R1_SESSION_CLASS_BURST.",
+      "predicted_classes": [
+        "DoS"
+      ],
+      "capture_session": "wednesday_full",
+      "event_ids": [
+        "wednesday_full:0291312",
+        "wednesday_full:0291328",
+        "wednesday_full:0291346",
+        "wednesday_full:0291382",
+        "wednesday_full:0291464",
+        "wednesday_full:0291525",
+        "wednesday_full:0291576",
+        "wednesday_full:0291895",
+        "wednesday_full:0292045",
+        "wednesday_full:0292055",
+        "wednesday_full:0292066",
+        "wednesday_full:0292209",
+        "wednesday_full:0292266",
+        "wednesday_full:0292311",
+        "wednesday_full:0292603",
+        "wednesday_full:0292805",
+        "wednesday_full:0292821",
+        "wednesday_full:0292893",
+        "wednesday_full:0293110",
+        "wednesday_full:0293128",
+        "wednesday_full:0293368",
+        "wednesday_full:0293423",
+        "wednesday_full:0293430",
+        "wednesday_full:0293531",
+        "wednesday_full:0293551",
+        "wednesday_full:0293638",
+        "wednesday_full:0293763",
+        "wednesday_full:0294223",
+        "wednesday_full:0294336",
+        "wednesday_full:0294401",
+        "wednesday_full:0294520",
+        "wednesday_full:0294527",
+        "wednesday_full:0294605",
+        "wednesday_full:0294783",
+        "wednesday_full:0294848",
+        "wednesday_full:0294862",
+        "wednesday_full:0294874",
+        "wednesday_full:0294993",
+        "wednesday_full:0295385",
+        "wednesday_full:0295407",
+        "wednesday_full:0295441",
+        "wednesday_full:0295557",
+        "wednesday_full:0295558",
+        "wednesday_full:0295646",
+        "wednesday_full:0295883",
+        "wednesday_full:0296235"
+      ],
+      "event_count": 46,
+      "row_index_range": [
+        291312,
+        296235
+      ],
+      "shared_entities": [],
+      "destination_ports": [
+        80
+      ],
+      "max_anomaly_score": 0.637591,
+      "has_anomaly_flag": true,
+      "status": "candidate_unverified",
+      "confidence_note": "deterministic_correlation_requires_analyst_review"
+    },
+    {
+      "incident_id": "inc_eed177f52197",
+      "rule_id": "R1_SESSION_CLASS_BURST",
+      "rationale": "Grouped 38 suspicious event(s) in session 'wednesday_full' with predicted class ['DoS'] within row_index gap <= 500 under rule R1_SESSION_CLASS_BURST.",
+      "predicted_classes": [
+        "DoS"
+      ],
+      "capture_session": "wednesday_full",
+      "event_ids": [
+        "wednesday_full:0231095",
+        "wednesday_full:0231097",
+        "wednesday_full:0231152",
+        "wednesday_full:0231173",
+        "wednesday_full:0231232",
+        "wednesday_full:0231543",
+        "wednesday_full:0231646",
+        "wednesday_full:0231695",
+        "wednesday_full:0231830",
+        "wednesday_full:0231878",
+        "wednesday_full:0232170",
+        "wednesday_full:0232555",
+        "wednesday_full:0233040",
+        "wednesday_full:0233106",
+        "wednesday_full:0233167",
+        "wednesday_full:0233225",
+        "wednesday_full:0233483",
+        "wednesday_full:0233503",
+        "wednesday_full:0233765",
+        "wednesday_full:0234174",
+        "wednesday_full:0234268",
+        "wednesday_full:0234273",
+        "wednesday_full:0234306",
+        "wednesday_full:0234366",
+        "wednesday_full:0234369",
+        "wednesday_full:0234428",
+        "wednesday_full:0234462",
+        "wednesday_full:0234472",
+        "wednesday_full:0234620",
+        "wednesday_full:0234864",
+        "wednesday_full:0234918",
+        "wednesday_full:0234924",
+        "wednesday_full:0235402",
+        "wednesday_full:0235445",
+        "wednesday_full:0235574",
+        "wednesday_full:0235610",
+        "wednesday_full:0235611",
+        "wednesday_full:0235804"
+      ],
+      "event_count": 38,
+      "row_index_range": [
+        231095,
+        235804
+      ],
+      "shared_entities": [],
+      "destination_ports": [
+        80
+      ],
+      "max_anomaly_score": 0.640012,
+      "has_anomaly_flag": true,
+      "status": "candidate_unverified",
+      "confidence_note": "deterministic_correlation_requires_analyst_review"
+    },
+    {
+      "incident_id": "inc_588b1943955e",
+      "rule_id": "R1_SESSION_CLASS_BURST",
+      "rationale": "Grouped 26 suspicious event(s) in session 'wednesday_full' with predicted class ['DoS'] within row_index gap <= 500 under rule R1_SESSION_CLASS_BURST.",
+      "predicted_classes": [
+        "DoS"
+      ],
+      "capture_session": "wednesday_full",
+      "event_ids": [
+        "wednesday_full:0202060",
+        "wednesday_full:0202270",
+        "wednesday_full:0202750",
+        "wednesday_full:0203233",
+        "wednesday_full:0203489",
+        "wednesday_full:0203578",
+        "wednesday_full:0203740",
+        "wednesday_full:0203978",
+        "wednesday_full:0203986",
+        "wednesday_full:0204051",
+        "wednesday_full:0204504",
+        "wednesday_full:0204649",
+        "wednesday_full:0204726",
+        "wednesday_full:0204752",
+        "wednesday_full:0204826",
+        "wednesday_full:0204906",
+        "wednesday_full:0204913",
+        "wednesday_full:0205137",
+        "wednesday_full:0205321",
+        "wednesday_full:0205343",
+        "wednesday_full:0205617",
+        "wednesday_full:0205622",
+        "wednesday_full:0205698",
+        "wednesday_full:0205800",
+        "wednesday_full:0205813",
+        "wednesday_full:0205970"
+      ],
+      "event_count": 26,
+      "row_index_range": [
+        202060,
+        205970
+      ],
+      "shared_entities": [],
+      "destination_ports": [
+        80
+      ],
+      "max_anomaly_score": 0.636514,
+      "has_anomaly_flag": true,
+      "status": "candidate_unverified",
+      "confidence_note": "deterministic_correlation_requires_analyst_review"
+    },
+    {
+      "incident_id": "inc_1e84b56a05df",
+      "rule_id": "R1_SESSION_CLASS_BURST",
+      "rationale": "Grouped 22 suspicious event(s) in session 'wednesday_full' with predicted class ['DoS'] within row_index gap <= 500 under rule R1_SESSION_CLASS_BURST.",
+      "predicted_classes": [
+        "DoS"
+      ],
+      "capture_session": "wednesday_full",
+      "event_ids": [
+        "wednesday_full:0237095",
+        "wednesday_full:0237109",
+        "wednesday_full:0237577",
+        "wednesday_full:0237633",
+        "wednesday_full:0237683",
+        "wednesday_full:0237820",
+        "wednesday_full:0237940",
+        "wednesday_full:0238021",
+        "wednesday_full:0238330",
+        "wednesday_full:0238752",
+        "wednesday_full:0238836",
+        "wednesday_full:0238901",
+        "wednesday_full:0238958",
+        "wednesday_full:0239160",
+        "wednesday_full:0239325",
+        "wednesday_full:0239431",
+        "wednesday_full:0239433",
+        "wednesday_full:0239778",
+        "wednesday_full:0239860",
+        "wednesday_full:0239867",
+        "wednesday_full:0239904",
+        "wednesday_full:0239992"
+      ],
+      "event_count": 22,
+      "row_index_range": [
+        237095,
+        239992
+      ],
+      "shared_entities": [],
+      "destination_ports": [
+        80
+      ],
+      "max_anomaly_score": 0.638357,
+      "has_anomaly_flag": true,
+      "status": "candidate_unverified",
+      "confidence_note": "deterministic_correlation_requires_analyst_review"
+    }
+  ],
+  "sample_graph_traversals": [
+    {
+      "incident_id": "inc_82bb251175be",
+      "found": true,
+      "event_count": 82,
+      "sample_events": [
+        "event:friday_afternoon_ddos:0061691",
+        "event:friday_afternoon_ddos:0061781",
+        "event:friday_afternoon_ddos:0061805",
+        "event:friday_afternoon_ddos:0061929",
+        "event:friday_afternoon_ddos:0062249"
+      ],
+      "ports": [
+        {
+          "node": "port:80",
+          "is_ambiguous": true
+        }
+      ],
+      "hypothesised_techniques": [
+        "technique:T1498",
+        "technique:T1498.001"
+      ],
+      "candidate_mitigations": [
+        "mitigation:M1030",
+        "mitigation:M1037"
+      ]
+    },
+    {
+      "incident_id": "inc_fcc02e8e397b",
+      "found": true,
+      "event_count": 46,
+      "sample_events": [
+        "event:wednesday_full:0291312",
+        "event:wednesday_full:0291328",
+        "event:wednesday_full:0291346",
+        "event:wednesday_full:0291382",
+        "event:wednesday_full:0291464"
+      ],
+      "ports": [
+        {
+          "node": "port:80",
+          "is_ambiguous": true
+        }
+      ],
+      "hypothesised_techniques": [
+        "technique:T1498",
+        "technique:T1499",
+        "technique:T1499.003"
+      ],
+      "candidate_mitigations": [
+        "mitigation:M1030",
+        "mitigation:M1037"
+      ]
+    },
+    {
+      "incident_id": "inc_eed177f52197",
+      "found": true,
+      "event_count": 38,
+      "sample_events": [
+        "event:wednesday_full:0231095",
+        "event:wednesday_full:0231097",
+        "event:wednesday_full:0231152",
+        "event:wednesday_full:0231173",
+        "event:wednesday_full:0231232"
+      ],
+      "ports": [
+        {
+          "node": "port:80",
+          "is_ambiguous": true
+        }
+      ],
+      "hypothesised_techniques": [
+        "technique:T1498",
+        "technique:T1499",
+        "technique:T1499.003"
+      ],
+      "candidate_mitigations": [
+        "mitigation:M1030",
+        "mitigation:M1037"
+      ]
+    },
+    {
+      "incident_id": "inc_588b1943955e",
+      "found": true,
+      "event_count": 26,
+      "sample_events": [
+        "event:wednesday_full:0202060",
+        "event:wednesday_full:0202270",
+        "event:wednesday_full:0202750",
+        "event:wednesday_full:0203233",
+        "event:wednesday_full:0203489"
+      ],
+      "ports": [
+        {
+          "node": "port:80",
+          "is_ambiguous": true
+        }
+      ],
+      "hypothesised_techniques": [
+        "technique:T1498",
+        "technique:T1499",
+        "technique:T1499.003"
+      ],
+      "candidate_mitigations": [
+        "mitigation:M1030",
+        "mitigation:M1037"
+      ]
+    },
+    {
+      "incident_id": "inc_1e84b56a05df",
+      "found": true,
+      "event_count": 22,
+      "sample_events": [
+        "event:wednesday_full:0237095",
+        "event:wednesday_full:0237109",
+        "event:wednesday_full:0237577",
+        "event:wednesday_full:0237633",
+        "event:wednesday_full:0237683"
+      ],
+      "ports": [
+        {
+          "node": "port:80",
+          "is_ambiguous": true
+        }
+      ],
+      "hypothesised_techniques": [
+        "technique:T1498",
+        "technique:T1499",
+        "technique:T1499.003"
+      ],
+      "candidate_mitigations": [
+        "mitigation:M1030",
+        "mitigation:M1037"
+      ]
+    }
+  ],
+  "exported_graph_path": "experiments/artifacts/secuence_kg.json",
+  "runtime_seconds": 32.7
+}

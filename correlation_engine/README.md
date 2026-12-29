@@ -1,6 +1,6 @@
 # `correlation_engine/` — Event Correlation & Knowledge Graph
 
-- **Status:** Not started (Planned for **Phase 8**)
+- **Status:** Phase 8 complete (`3,231` nodes / `2,693` provenance-tagged edges; `76.84%` alert reduction on real scored CIC-IDS2017 test slice; `GRAPH_RAG.md` deferred).
 - **Primary Stack:** NetworkX initially (Neo4j only if persistence/query needs justify it later)
 - **Blueprint Mapping:** Component G (Event Correlation and Knowledge Graph)
 
