@@ -1,6 +1,7 @@
 # `frontend/` — Analyst Dashboard & Investigation Interface
 
-- **Status:** Not started (Planned for **Phase 11**)
+- **Status:** Phase 11 complete (**Milestone D reached** — React `19` + TypeScript + Vite + Tailwind CSS `4.1` console passing `tsc --noEmit && vite build` in `528ms` with `0` npm vulnerabilities).
+- **Run locally:** `npm --prefix frontend run dev` (proxies `/api` → `http://127.0.0.1:8000`; run `python3 backend/manage.py runserver 8000` alongside it).
 - **Primary Stack:** React + TypeScript, Tailwind CSS, Plotly / Chart.js
 - **Blueprint Mapping:** Analyst UI & end-to-end investigation workflows
 
