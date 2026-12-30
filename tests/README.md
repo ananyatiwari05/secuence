@@ -1,6 +1,6 @@
 # `tests/` — Verification & Evaluation Suite
 
-- **Status:** Not started (Planned incrementally from **Phase 1**, consolidated in **Phase 12**)
+- **Status:** Phase 12 verified — **`33/33`** Python engine tests (`tests/`), **`2/2`** Django DRF API tests (`backend/api/tests.py`), **`tsc --noEmit && vite build`** clean.
 - **Primary Stack:** Pytest
 
 ## Planned Test Layers

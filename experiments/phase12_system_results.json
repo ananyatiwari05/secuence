@@ -1,0 +1,52 @@
+{
+  "experiment": "phase12_system_benchmarks_and_security_audit",
+  "environment": {
+    "os": "macOS-15.6-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "peak_rss_mb": 295.6,
+    "packages": {
+      "python": "3.13.1",
+      "numpy": "2.2.4",
+      "pandas": "3.0.5",
+      "sklearn": "1.8.0",
+      "xgboost": "3.5.0",
+      "shap": "0.54.1",
+      "qdrant_client": "installed",
+      "sentence_transformers": "6.3.0",
+      "torch": "2.16.0",
+      "rank_bm25": "installed",
+      "networkx": "3.7",
+      "django": "6.1.4",
+      "rest_framework": "3.18.3",
+      "httpx": "0.28.1"
+    }
+  },
+  "performance": {
+    "csv_read_10k_rows_seconds": 0.078,
+    "csv_read_rows_per_second": 128178.9,
+    "isolation_forest_10k_seconds": 0.069,
+    "isolation_forest_rows_per_second": 145342.7,
+    "xgboost_10k_seconds": 0.031,
+    "xgboost_rows_per_second": 324544.5,
+    "bm25_index_build_1748_chunks_seconds": 0.111,
+    "bm25_query_latency_ms": {
+      "mean": 1.07,
+      "p95": 1.86,
+      "max": 2.27
+    },
+    "deterministic_report_gen_latency_ms": {
+      "mean": 0.16,
+      "p95": 0.23,
+      "max": 0.27
+    }
+  },
+  "security_checks": {
+    "secret_scan": {
+      "files_scanned": 211,
+      "findings": [],
+      "clean": true
+    },
+    "note_django_deploy_check": "Run separately via python3 backend/manage.py check --deploy"
+  }
+}
